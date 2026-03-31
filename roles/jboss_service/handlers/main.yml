@@ -1,0 +1,4 @@
+- name: restart jboss
+  ansible.builtin.systemd:
+    name: jboss
+    state: restarted

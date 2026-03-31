@@ -1,0 +1,15 @@
+- name: Deploy standalone.conf template
+  ansible.builtin.template:
+    src: standalone.conf.j2
+    dest: "{{ jboss_home }}/bin/standalone.conf"
+    owner: "{{ jboss_user }}"
+    group: "{{ jboss_group }}"
+    mode: "0755"
+
+- name: Set JBoss permissions
+  ansible.builtin.file:
+    path: "{{ jboss_home }}"
+    state: directory
+    recurse: yes
+    owner: "{{ jboss_user }}"
+    group: "{{ jboss_group }}"

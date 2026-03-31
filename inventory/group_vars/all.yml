@@ -1,0 +1,12 @@
+jboss_home: /opt/jboss-eap/jboss-eap-8.1 
+jboss_base_dir: /opt
+
+jboss_user: jboss
+jboss_group: jboss
+
+jboss_version: "8.1.0"
+jboss_package: "jboss-eap-{{ jboss_version }}.zip"
+jboss_install_dir: "jboss-eap-{{ jboss_version }}"
+
+jboss_admin_user: "{{ vault_jboss_admin_user }}"
+jboss_admin_password: "{{ vault_jboss_admin_password }}"

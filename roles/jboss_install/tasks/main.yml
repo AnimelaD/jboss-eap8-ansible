@@ -1,0 +1,18 @@
+- name: Ensure JBoss group exists
+  ansible.builtin.group:
+    name: "{{ jboss_group }}"
+    state: present
+
+- name: Ensure JBoss user exists
+  ansible.builtin.user:
+    name: "{{ jboss_user }}"
+    group: "{{ jboss_group }}"
+    create_home: no
+    shell: /bin/bash
+    state: present
+
+- name: Include download and configure tasks
+  include_tasks: download.yml
+
+- name: Include configure tasks
+  include_tasks: configure.yml

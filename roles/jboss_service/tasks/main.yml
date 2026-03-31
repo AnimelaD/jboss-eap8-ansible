@@ -1,0 +1,12 @@
+- name: Deploy JBoss systemd service file
+  ansible.builtin.template:
+    src: jboss.service.j2
+    dest: /etc/systemd/system/jboss.service
+    mode: '0644'
+  notify: restart jboss
+
+- name: Enable and start JBoss service
+  ansible.builtin.systemd:
+    name: jboss
+    enabled: yes
+    state: started

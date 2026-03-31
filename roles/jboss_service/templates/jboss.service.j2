@@ -1,0 +1,14 @@
+[Unit]
+Description=JBoss EAP 8
+After=network.target
+
+[Service]
+User={{ jboss_user }}
+Group={{ jboss_group }}
+ExecStart={{ jboss_home }}/bin/standalone.sh -b 0.0.0.0
+ExecStop=/bin/kill -15 $MAINPID
+Restart=on-failure
+LimitNOFILE=102642
+
+[Install]
+WantedBy=multi-user.target

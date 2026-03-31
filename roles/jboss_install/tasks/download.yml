@@ -1,0 +1,21 @@
+- name: Create JBoss installation directory
+  ansible.builtin.file:
+    path: "{{ jboss_home }}"
+    state: directory
+    owner: "{{ jboss_user }}"
+    group: "{{ jboss_group }}"
+    mode: "0755"
+
+- name: Copy JBoss EAP zip to remote host
+  ansible.builtin.copy:
+    src: "jboss-eap-{{ jboss_version }}.zip"
+    dest: "/tmp/jboss-eap-{{ jboss_version }}.zip"
+    mode: "0644"
+
+- name: Extract JBoss EAP
+  ansible.builtin.unarchive:
+    src: "/tmp/jboss-eap-{{ jboss_version }}.zip"
+    dest: "{{ jboss_home }}"
+    remote_src: yes
+    owner: "{{ jboss_user }}"
+    group: "{{ jboss_group }}"
